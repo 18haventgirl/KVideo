@@ -37,7 +37,18 @@ function HomePage() {
   });
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Homepage Background Board */}
+      <div
+        className="absolute inset-0 -z-10"
+        style={{
+          backgroundImage: "url('/home-bg.jpg')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      />
+      <div className="absolute inset-0 -z-10 bg-black/20 backdrop-blur-md" />
       {/* Glass Navbar */}
       <Navbar onReset={handleReset} />
 
