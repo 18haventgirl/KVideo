@@ -1,14 +1,3 @@
-[![Upstream Sync](https://github.com/sky06walker/KVideo/actions/workflows/Github_Upstream_Sync.yml/badge.svg)](https://github.com/sky06walker/KVideo/actions/workflows/Github_Upstream_Sync.yml)
-
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/KuekHaoYang/KVideo)
-
-# Buy Me A Coffee
-[![Buy Me A Coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=kuekhaoyang&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/kuekhaoyang)
-
-# 视频聚合平台 (KVideo)
-
-![KVideo Banner](public/icon.svg)
-
 > 一个基于 Next.js 16 构建的现代化视频聚合播放平台。采用独特的 "Liquid Glass" 设计语言，提供流畅的视觉体验和强大的视频搜索功能。
 
 **在线体验：[https://kvideo.pages.dev/](https://kvideo.pages.dev/)**
@@ -291,22 +280,23 @@ docker run -d -p 3000:3000 \
 ```
 
 **特点：**
+
 - 每个账户拥有独立的收藏、历史、设置和个人视频源数据
 - 可同时配置 `ADMIN_PASSWORD`（作为超级管理员入口）
 - 支持为任何角色添加额外的自定义权限
 
 ### 角色与权限
 
-| 权限 | 说明 | super_admin | admin | viewer |
-|------|------|:-----------:|:-----:|:------:|
-| `source_management` | 管理系统视频源 | ✓ | - | - |
-| `account_management` | 查看账户列表 | ✓ | - | - |
-| `danmaku_api` | 配置系统弹幕 API | ✓ | - | - |
-| `data_management` | 导出/导入/重置数据 | ✓ | - | - |
-| `player_settings` | 播放器设置 | ✓ | ✓ | - |
-| `danmaku_appearance` | 弹幕外观设置 | ✓ | ✓ | - |
-| `view_settings` | 显示设置 | ✓ | ✓ | ✓ |
-| `iptv_access` | 访问 IPTV 功能 | ✓ | ✓ | - |
+| 权限                 | 说明               | super_admin | admin | viewer |
+| -------------------- | ------------------ | :---------: | :---: | :----: |
+| `source_management`  | 管理系统视频源     |      ✓      |   -   |   -    |
+| `account_management` | 查看账户列表       |      ✓      |   -   |   -    |
+| `danmaku_api`        | 配置系统弹幕 API   |      ✓      |   -   |   -    |
+| `data_management`    | 导出/导入/重置数据 |      ✓      |   -   |   -    |
+| `player_settings`    | 播放器设置         |      ✓      |   ✓   |   -    |
+| `danmaku_appearance` | 弹幕外观设置       |      ✓      |   ✓   |   -    |
+| `view_settings`      | 显示设置           |      ✓      |   ✓   |   ✓    |
+| `iptv_access`        | 访问 IPTV 功能     |      ✓      |   ✓   |   -    |
 
 > 通过 ACCOUNTS 的第 4 个字段，可以为任何角色添加上表中的额外权限。例如让观众也能访问 IPTV：`password:name:viewer:iptv_access`
 
@@ -334,6 +324,7 @@ docker run -d -p 3000:3000 \
 ```
 
 **特点：**
+
 - 访问 `/premium` 页面时需输入此专用密码
 - 管理员密码和 admin/super_admin 账号也可以解锁高级内容
 - 密码仅在当前浏览器会话有效，关闭浏览器后需重新输入
@@ -343,8 +334,8 @@ docker run -d -p 3000:3000 \
 
 通过 `PERSIST_SESSION` 环境变量控制用户登录后是否在设备上记住会话：
 
-| 变量名 | 选项 | 说明 | 默认值 |
-|--------|------|------|--------|
+| 变量名            | 选项             | 说明                                                                                           | 默认值 |
+| ----------------- | ---------------- | ---------------------------------------------------------------------------------------------- | ------ |
 | `PERSIST_SESSION` | `true` / `false` | 是否在本地浏览器持久化保存登录状态。设置为 `true` 时，用户只需登录一次，后续访问无需再次登录。 | `true` |
 
 > [!NOTE]
@@ -356,11 +347,11 @@ docker run -d -p 3000:3000 \
 
 ### 可用环境变量：
 
-| 变量名 | 说明 | 默认值 |
-|--------|------|--------|
-| `NEXT_PUBLIC_SITE_TITLE` | 浏览器标签页标题 | `KVideo - 视频聚合平台` |
-| `NEXT_PUBLIC_SITE_DESCRIPTION` | 站点描述 | `视频聚合平台` |
-| `NEXT_PUBLIC_SITE_NAME` | 站点头部名称 | `KVideo` |
+| 变量名                         | 说明             | 默认值                  |
+| ------------------------------ | ---------------- | ----------------------- |
+| `NEXT_PUBLIC_SITE_TITLE`       | 浏览器标签页标题 | `KVideo - 视频聚合平台` |
+| `NEXT_PUBLIC_SITE_DESCRIPTION` | 站点描述         | `视频聚合平台`          |
+| `NEXT_PUBLIC_SITE_NAME`        | 站点头部名称     | `KVideo`                |
 
 ### 配置示例：
 
@@ -372,10 +363,12 @@ docker run -d -p 3000:3000 \
 
 **Cloudflare Pages 部署：**
 在 Cloudflare Pages 项目设置中添加环境变量：
+
 - 变量名：`NEXT_PUBLIC_SITE_NAME`
 - 变量值：`我的视频平台`
 
 **Docker 部署：**
+
 ```bash
 docker run -d -p 3000:3000 \
   -e NEXT_PUBLIC_SITE_NAME="我的视频平台" \
@@ -386,6 +379,7 @@ docker run -d -p 3000:3000 \
 
 **本地开发：**
 在项目根目录创建 `.env.local` 文件：
+
 ```env
 NEXT_PUBLIC_SITE_NAME=我的视频平台
 NEXT_PUBLIC_SITE_TITLE=我的视频 - 聚合播放平台
@@ -419,12 +413,14 @@ docker run -d -p 3000:3000 -e SUBSCRIPTION_SOURCES='[{"name":"MySource","url":".
 **Vercel 部署：**
 
 在 Vercel 项目设置中添加环境变量：
+
 - 变量名：`SUBSCRIPTION_SOURCES`
 - 变量值：`[{"name":"...","url":"..."}]`
 
 **Cloudflare Pages 部署：**
 
 在 Cloudflare Pages 项目设置中添加环境变量：
+
 - 变量名：`NEXT_PUBLIC_SUBSCRIPTION_SOURCES`
 - 变量值：`[{"name":"...","url":"..."}]`
 
@@ -432,10 +428,10 @@ docker run -d -p 3000:3000 -e SUBSCRIPTION_SOURCES='[{"name":"MySource","url":".
 
 通过环境变量自定义广告过滤关键词，用于在 HLS 播放时识别和过滤广告片段。
 
-| 变量名 | 说明 |
-|--------|------|
-| `AD_KEYWORDS` 或 `NEXT_PUBLIC_AD_KEYWORDS` | 广告关键词，逗号或换行分隔 |
-| `AD_KEYWORDS_FILE` | 广告关键词文件路径（适用于 Docker 挂载） |
+| 变量名                                     | 说明                                     |
+| ------------------------------------------ | ---------------------------------------- |
+| `AD_KEYWORDS` 或 `NEXT_PUBLIC_AD_KEYWORDS` | 广告关键词，逗号或换行分隔               |
+| `AD_KEYWORDS_FILE`                         | 广告关键词文件路径（适用于 Docker 挂载） |
 
 **示例：**
 
@@ -454,9 +450,9 @@ docker run -d -p 3000:3000 \
 
 通过环境变量预设弹幕聚合 API 地址，用户无需手动配置即可使用弹幕功能。
 
-| 变量名 | 说明 | 默认值 |
-|--------|------|--------|
-| `NEXT_PUBLIC_DANMAKU_API_URL` | 弹幕聚合 API 地址 | - |
+| 变量名                        | 说明              | 默认值 |
+| ----------------------------- | ----------------- | ------ |
+| `NEXT_PUBLIC_DANMAKU_API_URL` | 弹幕聚合 API 地址 | -      |
 
 需要自建或使用兼容 [danmu_api](https://github.com/huangxd-/danmu_api) 格式的弹幕聚合服务。
 
@@ -477,10 +473,10 @@ docker run -d -p 3000:3000 \
 
 通过环境变量预设 IPTV 直播源，应用启动时会自动添加到直播源列表中。
 
-| 变量名 | 说明 | 默认值 |
-|--------|------|--------|
-| `IPTV_SOURCES` | IPTV 直播源配置（服务端） | - |
-| `NEXT_PUBLIC_IPTV_SOURCES` | IPTV 直播源配置（客户端） | - |
+| 变量名                     | 说明                      | 默认值 |
+| -------------------------- | ------------------------- | ------ |
+| `IPTV_SOURCES`             | IPTV 直播源配置（服务端） | -      |
+| `NEXT_PUBLIC_IPTV_SOURCES` | IPTV 直播源配置（客户端） | -      |
 
 **格式：** JSON 数组字符串，包含 `name` 和 `url` 字段；或直接提供 M3U 链接（逗号分隔多个）。
 
@@ -498,10 +494,10 @@ IPTV_SOURCES='https://example.com/cctv.m3u,https://example.com/local.m3u'
 
 通过环境变量设置默认启用搜索结果的合并同名源显示模式。
 
-| 变量名 | 说明 | 默认值 |
-|--------|------|--------|
-| `MERGE_SOURCES` | 启用合并同名源（`true` 或 `1`） | - |
-| `NEXT_PUBLIC_MERGE_SOURCES` | 启用合并同名源（客户端） | - |
+| 变量名                      | 说明                            | 默认值 |
+| --------------------------- | ------------------------------- | ------ |
+| `MERGE_SOURCES`             | 启用合并同名源（`true` 或 `1`） | -      |
+| `NEXT_PUBLIC_MERGE_SOURCES` | 启用合并同名源（客户端）        | -      |
 
 **示例：**
 
@@ -536,17 +532,17 @@ docker run -e PORT=8080 -p 8080:8080 --name kvideo kuekhaoyang/kvideo:latest
 
 **源对象字段说明：**
 
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `id` | string | 否 | 唯一标识符，自动生成或自定义 |
-| `name` | string | 是 | 显示名称 |
-| `baseUrl` | string | 是 | API 地址 (例如: `https://example.com/api.php/provide/vod`) |
-| `searchPath` | string | 否 | 搜索路径，默认 `/provide/vod` |
-| `detailPath` | string | 否 | 详情路径，默认 `/provide/vod` |
-| `group` | string | 否 | 分组，可选值: `"normal"` (默认) 或 `"premium"` |
-| `enabled` | boolean | 否 | 是否启用，默认为 `true` |
-| `priority` | number | 否 | 优先级，数字越小优先级越高，默认为 1 |
-| `headers` | object | 否 | 自定义请求头 |
+| 字段         | 类型    | 必填 | 说明                                                       |
+| ------------ | ------- | ---- | ---------------------------------------------------------- |
+| `id`         | string  | 否   | 唯一标识符，自动生成或自定义                               |
+| `name`       | string  | 是   | 显示名称                                                   |
+| `baseUrl`    | string  | 是   | API 地址 (例如: `https://example.com/api.php/provide/vod`) |
+| `searchPath` | string  | 否   | 搜索路径，默认 `/provide/vod`                              |
+| `detailPath` | string  | 否   | 详情路径，默认 `/provide/vod`                              |
+| `group`      | string  | 否   | 分组，可选值: `"normal"` (默认) 或 `"premium"`             |
+| `enabled`    | boolean | 否   | 是否启用，默认为 `true`                                    |
+| `priority`   | number  | 否   | 优先级，数字越小优先级越高，默认为 1                       |
+| `headers`    | object  | 否   | 自定义请求头                                               |
 
 **示例 JSON：**
 
@@ -594,41 +590,41 @@ docker run -e PORT=8080 -p 8080:8080 --name kvideo kuekhaoyang/kvideo:latest
 
 ## 全部环境变量参考
 
-| 变量名 | 说明 | 默认值 |
-|--------|------|--------|
-| `ADMIN_PASSWORD` | 管理员密码 | - |
-| `ACCESS_PASSWORD` | 访问密码（向后兼容，等同于 `ADMIN_PASSWORD`） | - |
-| `ACCOUNTS` | 多账户配置，格式：`密码:名称[:角色[:权限1\|权限2]]`，逗号分隔 | - |
-| `PREMIUM_PASSWORD` | 高级内容独立密码，访问 `/premium` 时需输入 | - |
-| `PERSIST_SESSION` | 是否持久化登录会话 | `true` |
-| `PORT` | 自定义应用端口 | `3000` |
-| `NEXT_PUBLIC_SITE_TITLE` | 浏览器标签页标题 | `KVideo - 视频聚合平台` |
-| `NEXT_PUBLIC_SITE_DESCRIPTION` | 站点描述 | `视频聚合平台` |
-| `NEXT_PUBLIC_SITE_NAME` | 站点头部名称 | `KVideo` |
-| `SUBSCRIPTION_SOURCES` | 自动订阅源配置（服务端） | - |
-| `NEXT_PUBLIC_SUBSCRIPTION_SOURCES` | 自动订阅源配置（客户端） | - |
-| `IPTV_SOURCES` / `NEXT_PUBLIC_IPTV_SOURCES` | IPTV 直播源配置 | - |
-| `MERGE_SOURCES` / `NEXT_PUBLIC_MERGE_SOURCES` | 启用合并同名源显示（`true`/`1`） | - |
-| `AD_KEYWORDS` / `NEXT_PUBLIC_AD_KEYWORDS` | 广告过滤关键词 | - |
-| `AD_KEYWORDS_FILE` | 广告关键词文件路径 | - |
-| `NEXT_PUBLIC_DANMAKU_API_URL` | 弹幕聚合 API 地址 | - |
-| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST URL（跨设备同步：配置、历史、收藏） | - |
-| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST Token | - |
+| 变量名                                        | 说明                                                          | 默认值                  |
+| --------------------------------------------- | ------------------------------------------------------------- | ----------------------- |
+| `ADMIN_PASSWORD`                              | 管理员密码                                                    | -                       |
+| `ACCESS_PASSWORD`                             | 访问密码（向后兼容，等同于 `ADMIN_PASSWORD`）                 | -                       |
+| `ACCOUNTS`                                    | 多账户配置，格式：`密码:名称[:角色[:权限1\|权限2]]`，逗号分隔 | -                       |
+| `PREMIUM_PASSWORD`                            | 高级内容独立密码，访问 `/premium` 时需输入                    | -                       |
+| `PERSIST_SESSION`                             | 是否持久化登录会话                                            | `true`                  |
+| `PORT`                                        | 自定义应用端口                                                | `3000`                  |
+| `NEXT_PUBLIC_SITE_TITLE`                      | 浏览器标签页标题                                              | `KVideo - 视频聚合平台` |
+| `NEXT_PUBLIC_SITE_DESCRIPTION`                | 站点描述                                                      | `视频聚合平台`          |
+| `NEXT_PUBLIC_SITE_NAME`                       | 站点头部名称                                                  | `KVideo`                |
+| `SUBSCRIPTION_SOURCES`                        | 自动订阅源配置（服务端）                                      | -                       |
+| `NEXT_PUBLIC_SUBSCRIPTION_SOURCES`            | 自动订阅源配置（客户端）                                      | -                       |
+| `IPTV_SOURCES` / `NEXT_PUBLIC_IPTV_SOURCES`   | IPTV 直播源配置                                               | -                       |
+| `MERGE_SOURCES` / `NEXT_PUBLIC_MERGE_SOURCES` | 启用合并同名源显示（`true`/`1`）                              | -                       |
+| `AD_KEYWORDS` / `NEXT_PUBLIC_AD_KEYWORDS`     | 广告过滤关键词                                                | -                       |
+| `AD_KEYWORDS_FILE`                            | 广告关键词文件路径                                            | -                       |
+| `NEXT_PUBLIC_DANMAKU_API_URL`                 | 弹幕聚合 API 地址                                             | -                       |
+| `UPSTASH_REDIS_REST_URL`                      | Upstash Redis REST URL（跨设备同步：配置、历史、收藏）        | -                       |
+| `UPSTASH_REDIS_REST_TOKEN`                    | Upstash Redis REST Token                                      | -                       |
 
 ## 技术栈
 
 ### 前端核心
 
-| 技术 | 版本 | 用途 |
-|------|------|------|
-| **[Next.js](https://nextjs.org/)** | 16.1.7 | React 框架，使用 App Router |
-| **[React](https://react.dev/)** | 19.2.4 | UI 组件库 |
-| **[TypeScript](https://www.typescriptlang.org/)** | 5.x | 类型安全的 JavaScript |
-| **[Tailwind CSS](https://tailwindcss.com/)** | 4.x | 实用优先的 CSS 框架 |
-| **[Zustand](https://github.com/pmndrs/zustand)** | 5.x | 轻量级状态管理 |
-| **[hls.js](https://github.com/video-dev/hls.js/)** | 1.x | HLS 流媒体播放引擎 |
-| **[Lucide React](https://lucide.dev/)** | 0.x | 图标库 |
-| **[@dnd-kit](https://dndkit.com/)** | 6.x | 拖拽交互（标签排序等） |
+| 技术                                               | 版本   | 用途                        |
+| -------------------------------------------------- | ------ | --------------------------- |
+| **[Next.js](https://nextjs.org/)**                 | 16.1.7 | React 框架，使用 App Router |
+| **[React](https://react.dev/)**                    | 19.2.4 | UI 组件库                   |
+| **[TypeScript](https://www.typescriptlang.org/)**  | 5.x    | 类型安全的 JavaScript       |
+| **[Tailwind CSS](https://tailwindcss.com/)**       | 4.x    | 实用优先的 CSS 框架         |
+| **[Zustand](https://github.com/pmndrs/zustand)**   | 5.x    | 轻量级状态管理              |
+| **[hls.js](https://github.com/video-dev/hls.js/)** | 1.x    | HLS 流媒体播放引擎          |
+| **[Lucide React](https://lucide.dev/)**            | 0.x    | 图标库                      |
+| **[@dnd-kit](https://dndkit.com/)**                | 6.x    | 拖拽交互（标签排序等）      |
 
 ### 开发工具
 
@@ -679,6 +675,7 @@ docker run -e PORT=8080 -p 8080:8080 --name kvideo kuekhaoyang/kvideo:latest
    - 点击 **Save and Deploy**。
 
 4. **等待部署完成**：
+
    > 项目已内置 `wrangler.toml` 配置文件，其中包含 `nodejs_compat` 兼容性标志，无需手动配置。
 
 5. **如果部署失败**：
@@ -699,6 +696,7 @@ docker run -d -p 3000:3000 --name kvideo kuekhaoyang/kvideo:latest
 应用将在 `http://localhost:3000` 启动。
 
 > **多架构支持**：镜像支持 2 种主流平台架构：
+>
 > - `linux/amd64` - Intel/AMD 64位（大多数服务器、PC、Intel Mac）
 > - `linux/arm64` - ARM 64位（Apple Silicon Mac、AWS Graviton、树莓派 4/5）
 
@@ -763,6 +761,7 @@ npm start
 **步骤：**
 
 1. **修改目标 URL**：编辑 `android-tv/app/src/main/java/com/kvideo/tv/MainActivity.kt`，将 `KVIDEO_URL` 改为你的部署地址：
+
    ```kotlin
    private const val KVIDEO_URL = "https://your-kvideo-instance.com"
    ```
@@ -774,10 +773,12 @@ npm start
    - APK 输出在 `android-tv/app/build/outputs/apk/debug/app-debug.apk`
 
 3. **使用命令行构建**：
+
    ```bash
    cd android-tv
    ./gradlew assembleDebug
    ```
+
    APK 输出在 `app/build/outputs/apk/debug/app-debug.apk`
 
 4. **安装到 Android TV**：
@@ -806,6 +807,7 @@ npm start
 2. **替换源文件**：将项目中 `apple-tv/KVideoTV/KVideoTV/` 目录下的 `KVideoTVApp.swift` 和 `ContentView.swift` 复制替换 Xcode 生成的同名文件
 
 3. **修改目标 URL**：编辑 `ContentView.swift`，将 `kvideoURL` 改为你的部署地址：
+
    ```swift
    let kvideoURL = "https://your-kvideo-instance.com"
    ```
@@ -815,6 +817,7 @@ npm start
 5. **构建运行**：连接 Apple TV（或使用 tvOS 模拟器），按 **Cmd+R** 构建运行
 
 **工作原理：**
+
 - 全屏 `WKWebView` 加载 KVideo URL
 - 页面加载后自动注入 `tv-mode` CSS 类，激活 TV 优化样式
 - Apple TV 遥控器滑动手势映射为滚动，点击映射为聚焦/选择
@@ -865,6 +868,7 @@ npm start
 ### IPv6 环境下 HTTPS 访问视频无法播放
 
 如果你的网络使用 IPv6 访问，且通过路由器端口映射（如 20443 → 443），请确保：
+
 - 反向代理（如 Caddy/Nginx）正确监听 IPv6 地址
 - 路由器的 IPv6 端口映射规则与 IPv4 一致
 - 如使用非标准端口，确保 IPv6 防火墙规则也已放行
@@ -878,6 +882,7 @@ Android 7.0 (API 24) 的 WebView 基于 Chrome 51，不支持本项目使用的�
 ### IPTV 部分直播流无法播放
 
 浏览器原生仅支持 HLS (m3u8) 和部分 MP4/WebM 格式。以下格式在浏览器中不受支持：
+
 - RTMP/RTSP 流（需要专用播放器如 VLC/PotPlayer）
 - 某些加密或受 DRM 保护的流
 - 需要特定客户端验证的流
@@ -891,6 +896,7 @@ KVideo 已内置代理服务器自动处理 CORS 问题和 HLS URL 重写，大�
 ### 部分浏览器无法播放视频
 
 一些内置浏览器（如 vivo 浏览器、QQ 浏览器等）的 WebView 可能不完整支持 MSE (Media Source Extensions) 和 HLS.js。建议使用以下浏览器：
+
 - Chrome（推荐）
 - Edge
 - Safari（iOS/macOS）
@@ -905,6 +911,7 @@ KVideo v4.5.0+ 已增加多级回退机制，会依次尝试 HLS.js、原生 HLS
 **想要参与开发？请查看 [贡献指南](CONTRIBUTING.md) 了解详细的开发规范和流程。**
 
 快速开始：
+
 1. **报告 Bug**：[提交 Issue](https://github.com/KuekHaoYang/KVideo/issues)
 2. **功能建议**：在 Issues 中提出你的想法
 3. **代码贡献**：Fork → Branch → PR
@@ -941,7 +948,9 @@ KVideo v4.5.0+ 已增加多级回退机制，会依次尝试 HLS.js、原生 HLS
 </div>
 
 # Buy Me A Coffee
+
 # Buy Me A Coffee
+
 [![Buy Me A Coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=kuekhaoyang&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/kuekhaoyang)
 
 ## Star History
